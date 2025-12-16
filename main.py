@@ -12,6 +12,7 @@ from features.F2 import find_efficient_route, find_all_routes_from_hub
 from features.F3 import calculate_delivery_capacity, calculate_area_capacity
 from features.F4 import analyze_resilience
 from features.F6 import calculate_infrastructure_cost
+from features.F5 import optimize_charging_placement
 
 def print_header(title):
     """Print a formatted section header"""
@@ -145,6 +146,25 @@ def test_f6_infrastructure(graph):
     else:
         print("\n  ERROR: Cannot connect all stations. Network is partitioned.")
 
+def test_f5_optimization(graph):
+    """Test F5: Optimize Charging Placement"""
+    print_subheader("F5: CHARGING STATION OPTIMIZATION")
+    
+    # Try to place 1 new station
+    k = 1
+    print(f"  Attempting to find optimal location for {k} new station(s)...")
+    
+    result = optimize_charging_placement(graph, k_stations=k)
+    
+    if result['success']:
+        print(f"\n  Recommendation: Place new charger at {result['new_placements']}")
+        print(f"  Impact:")
+        print(f"    - Initial Average Distance: {result['initial_avg_dist']} units")
+        print(f"    - Final Average Distance:   {result['final_avg_dist']} units")
+        print(f"    - Improvement:              {result['improvement']}%")
+    else:
+        print(f"  Optimization failed: {result['message']}")
+
 
 def main():
     print_header("Nova Schilda Drone Network - Feature Testing")
@@ -196,6 +216,11 @@ def main():
         print(f"\n  [ERROR in F4]: {e}")
     
     try:
+        test_f5_optimization(graph)
+    except Exception as e:
+        print(f"\n  [ERROR in F5]: {e}")
+    
+    try:
         test_f6_infrastructure(graph)
     except Exception as e:
         print(f"\n  [ERROR in F6]: {e}")
@@ -211,6 +236,7 @@ def main():
     print("    python -m unittest tests.test_f2")
     print("    python -m unittest tests.test_f3")
     print("    python -m unittest tests.test_f4")
+    print("    python -m unittest tests.test_f5")
     print("    python -m unittest tests.test_f6")
     print()
 
