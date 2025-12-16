@@ -1,0 +1,87 @@
+{
+  "nodes": [
+    { "id": "HUB1", "type": "distributor" },
+    { "id": "A1", "type": "delivery" },
+    { "id": "A2", "type": "delivery" },
+    { "id": "A3", "type": "delivery" },
+    { "id": "CHARGE1", "type": "charging" },
+    { "id": "ISOLATED_HUB", "type": "distributor" },
+    { "id": "ISO_A1", "type": "delivery" },
+    { "id": "ISO_A2", "type": "delivery" },
+    { "id": "ISO_CHARGE", "type": "charging" }
+  ],
+  "edges": [
+    {
+      "from": "HUB1",
+      "to": "CHARGE1",
+      "energy": 5,
+      "capacity": 5,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "HUB1",
+      "to": "A1",
+      "energy": 10,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "CHARGE1",
+      "to": "A2",
+      "energy": 8,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "A1",
+      "to": "A2",
+      "energy": 6,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "energy": 7,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "ISOLATED_HUB",
+      "to": "ISO_CHARGE",
+      "energy": 4,
+      "capacity": 5,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "ISOLATED_HUB",
+      "to": "ISO_A1",
+      "energy": 9,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "ISO_CHARGE",
+      "to": "ISO_A2",
+      "energy": 7,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "ISO_A1",
+      "to": "ISO_A2",
+      "energy": 5,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    }
+  ]
+}
