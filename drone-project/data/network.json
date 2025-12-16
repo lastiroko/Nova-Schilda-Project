@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    { "id": "HUB_MAIN", "type": "distributor", "x": 0, "y": 0 },
+    { "id": "HUB_EAST", "type": "distributor", "x": 50, "y": 10 },
+
+    { "id": "A1", "type": "delivery", "x": 20, "y": 15 },
+    { "id": "A2", "type": "delivery", "x": 40, "y": 5 },
+    { "id": "A3", "type": "delivery", "x": 10, "y": 40 },
+    { "id": "A4", "type": "delivery", "x": 55, "y": 25 },
+
+    { "id": "CHARGE_NORTH", "type": "charging", "x": 15, "y": 60 },
+    { "id": "CHARGE_SOUTH", "type": "charging", "x": 45, "y": -5 },
+    { "id": "CHARGE_EAST", "type": "charging", "x": 75, "y": 10 }
+  ],
+
+  "edges": [
+    {
+      "from": "HUB_MAIN",
+      "to": "A1",
+      "energy": 12,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "HUB_MAIN",
+      "to": "A2",
+      "energy": 18,
+      "capacity": 2,
+      "bidirectional": false,
+      "restricted": false
+    },
+    {
+      "from": "A2",
+      "to": "HUB_MAIN",
+      "energy": 20,
+      "capacity": 2,
+      "bidirectional": false,
+      "restricted": false
+    },
+
+    {
+      "from": "HUB_MAIN",
+      "to": "CHARGE_NORTH",
+      "energy": 30,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    },
+
+    {
+      "from": "A1",
+      "to": "A2",
+      "energy": 6,
+      "capacity": 1,
+      "bidirectional": true,
+      "restricted": false
+    },
+
+    {
+      "from": "A1",
+      "to": "A3",
+      "energy": 15,
+      "capacity": 1,
+      "bidirectional": false,
+      "restricted": false
+    },
+    {
+      "from": "A3",
+      "to": "A1",
+      "energy": 10,
+      "capacity": 1,
+      "bidirectional": false,
+      "restricted": false
+    },
+
+    {
+      "from": "A2",
+      "to": "A4",
+      "energy": 12,
+      "capacity": 2,
+      "bidirectional": true,
+      "restricted": false
+    },
+
+    {
+      "from": "A4",
+      "to": "CHARGE_EAST",
+      "energy": 8,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    },
+
+    {
+      "from": "A2",
+      "to": "CHARGE_SOUTH",
+      "energy": 10,
+      "capacity": 2,
+      "bidirectional": true,
+      "restricted": true
+    },
+
+    {
+      "from": "CHARGE_SOUTH",
+      "to": "HUB_EAST",
+      "energy": 14,
+      "capacity": 2,
+      "bidirectional": true,
+      "restricted": false
+    },
+
+    {
+      "from": "HUB_EAST",
+      "to": "A4",
+      "energy": 9,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    }
+  ]
+}
