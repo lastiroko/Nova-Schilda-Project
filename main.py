@@ -10,7 +10,7 @@ from src.Graph.loader import load_graph_from_json_file
 from features.F1 import check_reachability, bfs, check_all_hubs
 from features.F2 import find_efficient_route, find_all_routes_from_hub
 from features.F3 import calculate_delivery_capacity, calculate_area_capacity
-
+from features.F4 import analyze_resilience
 
 def print_header(title):
     """Print a formatted section header"""
@@ -110,6 +110,26 @@ def test_f3_capacity(graph):
         print(f"    {area_result['max_drones_per_hour']} drones/hour")
 
 
+def test_f4_resilience(graph):
+    """Test F4: Network Resilience (Bridge Detection)"""
+    print_subheader("F4: NETWORK RESILIENCE (Bridge Detection)")
+    
+    # Run the analysis
+    result = analyze_resilience(graph)
+    
+    # Print formatted results
+    print(f"\n  Resilience Score: {result['resilience_score']}%")
+    print(f"  Critical Bridges Identified: {result['bridge_count']}")
+    
+    if result['bridges']:
+        print("  WARNING: The following connections are single points of failure:")
+        for u, v in result['bridges']:
+            print(f"    - Corridor {u} <-> {v}")
+    else:
+        print("  ✓ Network is highly resilient (no single points of failure).")
+
+
+
 def main():
     print_header("Nova Schilda Drone Network - Feature Testing")
 
@@ -154,6 +174,11 @@ def main():
     except Exception as e:
         print(f"\n  [ERROR in F3]: {e}")
 
+    try:
+        test_f4_resilience(graph)
+    except Exception as e:
+        print(f"\n  [ERROR in F4]: {e}")
+    
     # ========================================
     # Summary
     # ========================================
@@ -164,6 +189,7 @@ def main():
     print("    python -m unittest tests.test_f1")
     print("    python -m unittest tests.test_f2")
     print("    python -m unittest tests.test_f3")
+    print("    python -m unittest tests.test_f4")
     print()
 
 
