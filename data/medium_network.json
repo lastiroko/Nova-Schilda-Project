@@ -1,0 +1,154 @@
+{
+  "nodes": [
+    { "id": "HUB1", "type": "distributor" },
+    { "id": "HUB2", "type": "distributor" },
+    { "id": "A1", "type": "delivery" },
+    { "id": "A2", "type": "delivery" },
+    { "id": "A3", "type": "delivery" },
+    { "id": "A4", "type": "delivery" },
+    { "id": "A5", "type": "delivery" },
+    { "id": "B1", "type": "delivery" },
+    { "id": "B2", "type": "delivery" },
+    { "id": "CHARGE1", "type": "charging" },
+    { "id": "CHARGE2", "type": "charging" },
+    { "id": "CHARGE3", "type": "charging" }
+  ],
+  "edges": [
+    {
+      "from": "HUB1",
+      "to": "CHARGE1",
+      "energy": 5,
+      "capacity": 8,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "HUB1",
+      "to": "A1",
+      "energy": 12,
+      "capacity": 5,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "HUB1",
+      "to": "A2",
+      "energy": 15,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "HUB2",
+      "to": "CHARGE3",
+      "energy": 6,
+      "capacity": 7,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "HUB2",
+      "to": "B1",
+      "energy": 10,
+      "capacity": 5,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "HUB2",
+      "to": "B2",
+      "energy": 14,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "CHARGE1",
+      "to": "CHARGE2",
+      "energy": 8,
+      "capacity": 6,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "CHARGE1",
+      "to": "A3",
+      "energy": 10,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "CHARGE2",
+      "to": "A4",
+      "energy": 7,
+      "capacity": 5,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "CHARGE2",
+      "to": "CHARGE3",
+      "energy": 9,
+      "capacity": 5,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "CHARGE3",
+      "to": "A5",
+      "energy": 6,
+      "capacity": 6,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "A1",
+      "to": "A2",
+      "energy": 8,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "A2",
+      "to": "A3",
+      "energy": 9,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "A3",
+      "to": "A4",
+      "energy": 7,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "A4",
+      "to": "A5",
+      "energy": 8,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "B1",
+      "to": "B2",
+      "energy": 11,
+      "capacity": 3,
+      "bidirectional": true,
+      "restricted": false
+    },
+    {
+      "from": "B1",
+      "to": "CHARGE2",
+      "energy": 13,
+      "capacity": 4,
+      "bidirectional": true,
+      "restricted": false
+    }
+  ]
+}

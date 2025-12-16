@@ -4,6 +4,40 @@ This directory contains JSON files defining various drone delivery networks for 
 
 ## Files Overview
 
+### network.json
+
+**Purpose:** Main comprehensive Nova Schilda network
+
+**Structure:**
+
+- 9 nodes (2 hubs, 4 deliveries, 3 charging stations)
+- Multiple edges with varying capacities and energy costs
+- Contains both bidirectional and unidirectional corridors
+- One restricted (no-fly) corridor for testing
+
+**Node Names (Thematic):**
+
+- Hubs: `HUB_CENTRAL`, `HUB_HARBOR`
+- Deliveries: `DOWNTOWN_PLAZA`, `TECH_DISTRICT`, `UNIVERSITY_MAIN`, `HARBOR_TERMINAL`
+- Charging: `CHARGE_NORTH`, `CHARGE_SOUTH`, `CHARGE_HARBOR`
+
+**Use Cases:**
+
+- Primary testing network for all features
+- Demonstrates multi-hub scenarios
+- Tests no-fly zone handling
+- Complex path finding scenarios
+
+**Expected Results:**
+
+- Both hubs should reach all delivery points
+- HUB_CENTRAL serves downtown/university areas
+- HUB_HARBOR serves harbor/tech district
+- Contains bottleneck edges (capacity 1 and 2)
+- One restricted corridor (TECH_DISTRICT ↔ CHARGE_SOUTH)
+
+---
+
 ### simple_network.json
 
 **Purpose:** Basic testing, default network for development

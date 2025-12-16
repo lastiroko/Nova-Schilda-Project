@@ -6,3 +6,7 @@ venv/
 .env
 .vscode/
 *.log
+
+claude.md
+PROJECT_GAP_ANALYSIS.md
+REVIEW_SUMMARY.md

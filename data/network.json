@@ -1,38 +1,38 @@
 {
   "nodes": [
-    { "id": "HUB_MAIN", "type": "distributor", "x": 0, "y": 0 },
-    { "id": "HUB_EAST", "type": "distributor", "x": 50, "y": 10 },
+    { "id": "HUB_CENTRAL", "type": "distributor", "x": 0, "y": 0 },
+    { "id": "HUB_HARBOR", "type": "distributor", "x": 50, "y": 10 },
 
-    { "id": "A1", "type": "delivery", "x": 20, "y": 15 },
-    { "id": "A2", "type": "delivery", "x": 40, "y": 5 },
-    { "id": "A3", "type": "delivery", "x": 10, "y": 40 },
-    { "id": "A4", "type": "delivery", "x": 55, "y": 25 },
+    { "id": "DOWNTOWN_PLAZA", "type": "delivery", "x": 20, "y": 15 },
+    { "id": "TECH_DISTRICT", "type": "delivery", "x": 40, "y": 5 },
+    { "id": "UNIVERSITY_MAIN", "type": "delivery", "x": 10, "y": 40 },
+    { "id": "HARBOR_TERMINAL", "type": "delivery", "x": 55, "y": 25 },
 
     { "id": "CHARGE_NORTH", "type": "charging", "x": 15, "y": 60 },
     { "id": "CHARGE_SOUTH", "type": "charging", "x": 45, "y": -5 },
-    { "id": "CHARGE_EAST", "type": "charging", "x": 75, "y": 10 }
+    { "id": "CHARGE_HARBOR", "type": "charging", "x": 75, "y": 10 }
   ],
 
   "edges": [
     {
-      "from": "HUB_MAIN",
-      "to": "A1",
+      "from": "HUB_CENTRAL",
+      "to": "DOWNTOWN_PLAZA",
       "energy": 12,
       "capacity": 4,
       "bidirectional": true,
       "restricted": false
     },
     {
-      "from": "HUB_MAIN",
-      "to": "A2",
+      "from": "HUB_CENTRAL",
+      "to": "TECH_DISTRICT",
       "energy": 18,
       "capacity": 2,
       "bidirectional": false,
       "restricted": false
     },
     {
-      "from": "A2",
-      "to": "HUB_MAIN",
+      "from": "TECH_DISTRICT",
+      "to": "HUB_CENTRAL",
       "energy": 20,
       "capacity": 2,
       "bidirectional": false,
@@ -40,7 +40,7 @@
     },
 
     {
-      "from": "HUB_MAIN",
+      "from": "HUB_CENTRAL",
       "to": "CHARGE_NORTH",
       "energy": 30,
       "capacity": 3,
@@ -49,8 +49,8 @@
     },
 
     {
-      "from": "A1",
-      "to": "A2",
+      "from": "DOWNTOWN_PLAZA",
+      "to": "TECH_DISTRICT",
       "energy": 6,
       "capacity": 1,
       "bidirectional": true,
@@ -58,16 +58,16 @@
     },
 
     {
-      "from": "A1",
-      "to": "A3",
+      "from": "DOWNTOWN_PLAZA",
+      "to": "UNIVERSITY_MAIN",
       "energy": 15,
       "capacity": 1,
       "bidirectional": false,
       "restricted": false
     },
     {
-      "from": "A3",
-      "to": "A1",
+      "from": "UNIVERSITY_MAIN",
+      "to": "DOWNTOWN_PLAZA",
       "energy": 10,
       "capacity": 1,
       "bidirectional": false,
@@ -75,8 +75,8 @@
     },
 
     {
-      "from": "A2",
-      "to": "A4",
+      "from": "TECH_DISTRICT",
+      "to": "HARBOR_TERMINAL",
       "energy": 12,
       "capacity": 2,
       "bidirectional": true,
@@ -84,8 +84,8 @@
     },
 
     {
-      "from": "A4",
-      "to": "CHARGE_EAST",
+      "from": "HARBOR_TERMINAL",
+      "to": "CHARGE_HARBOR",
       "energy": 8,
       "capacity": 3,
       "bidirectional": true,
@@ -93,7 +93,7 @@
     },
 
     {
-      "from": "A2",
+      "from": "TECH_DISTRICT",
       "to": "CHARGE_SOUTH",
       "energy": 10,
       "capacity": 2,
@@ -103,7 +103,7 @@
 
     {
       "from": "CHARGE_SOUTH",
-      "to": "HUB_EAST",
+      "to": "HUB_HARBOR",
       "energy": 14,
       "capacity": 2,
       "bidirectional": true,
@@ -111,8 +111,8 @@
     },
 
     {
-      "from": "HUB_EAST",
-      "to": "A4",
+      "from": "HUB_HARBOR",
+      "to": "HARBOR_TERMINAL",
       "energy": 9,
       "capacity": 4,
       "bidirectional": true,

@@ -1,102 +1,171 @@
 """
 Nova Schilda Drone Network Planning Tool
-Main entry point - demonstrates all features
+Feature Testing Runner - Quick verification of all implemented features
 """
 
 import sys
-sys.path.insert(0, '.')  # Ensure we can import from current directory
+sys.path.insert(0, '.')  # ensure we can import from current directory
 
 from src.Graph.loader import load_graph_from_json_file
-from features.F2 import find_efficient_route, find_all_routes_from_hub, dijkstra
+from features.F1 import check_reachability, bfs, check_all_hubs
+from features.F2 import find_efficient_route, find_all_routes_from_hub
 from features.F3 import calculate_delivery_capacity, calculate_area_capacity
 
 
-def main():
-    print("=" * 60)
-    print("   Nova Schilda Drone Network Planning Tool")
-    print("=" * 60)
-    print()
-    
-    # ========================================
-    # STEP 1: Load the graph from JSON file
-    # ========================================
-    print("Loading network from data/network.json...")
-    graph = load_graph_from_json_file("data/network.json")
-    
-    print(f"  Loaded {graph.node_count()} nodes and {graph.edge_count()} edges")
-    print()
-    
-    # Show what's in the graph
-    print("Nodes in network:")
+def print_header(title):
+    """Print a formatted section header"""
+    print("\n" + "=" * 70)
+    print(f"  {title}")
+    print("=" * 70)
+
+
+def print_subheader(title):
+    """Print a formatted subsection header"""
+    print("\n" + "-" * 70)
+    print(f"  {title}")
+    print("-" * 70)
+
+
+def test_f1_reachability(graph):
+    """Test F1: Reachability Check"""
+    print_subheader("F1: REACHABILITY CHECK (BFS)")
+
     distributors = graph.get_nodes_by_type("distributor")
     deliveries = graph.get_nodes_by_type("delivery")
-    charging = graph.get_nodes_by_type("charging")
-    
-    print(f"  Distributors (hubs): {distributors}")
-    print(f"  Delivery points:     {deliveries}")
-    print(f"  Charging stations:   {charging}")
-    print()
-    
-    # ========================================
-    # STEP 2: F2 - Find Efficient Routes
-    # ========================================
-    print("-" * 60)
-    print("F2: EFFICIENT FLIGHT ROUTES (Dijkstra's Algorithm)")
-    print("-" * 60)
-    print()
-    
-    # Pick a hub (first distributor)
-    if distributors:
-        hub = distributors[0]
-        print(f"Finding routes from hub: {hub}")
-        print()
-        
-        # Find route to each delivery point
-        for delivery in deliveries:
-            result = find_efficient_route(graph, hub, delivery)
-            
-            if result['success']:
-                path_str = " -> ".join(result['path'])
-                print(f"  {hub} to {delivery}:")
-                print(f"    Energy cost: {result['cost']}")
-                print(f"    Path: {path_str}")
-            else:
-                print(f"  {hub} to {delivery}: NO PATH FOUND")
-            print()
-    
-    # ========================================
-    # STEP 3: F3 - Delivery Capacity (Max Flow)
-    # ========================================
-    print("-" * 60)
-    print("F3: DELIVERY CAPACITY (Edmonds-Karp Max Flow)")
-    print("-" * 60)
-    print()
-    
-    if distributors and deliveries:
-        hub = distributors[0]
-        
-        # Calculate capacity to each delivery point
-        print(f"Max drone capacity from {hub}:")
-        print()
-        
-        for delivery in deliveries:
-            result = calculate_delivery_capacity(graph, hub, delivery)
-            print(f"  To {delivery}: {result['max_drones_per_hour']} drones/hour")
-        
-        print()
-        
-        # Calculate capacity to entire delivery area
-        if len(deliveries) > 1:
-            print(f"Total capacity to all delivery points combined:")
-            area_result = calculate_area_capacity(graph, hub, deliveries)
-            print(f"  {area_result['max_drones_per_hour']} drones/hour to area {deliveries}")
-    
-    print()
-    print("=" * 60)
-    print("   Done!")
-    print("=" * 60)
+
+    if not distributors:
+        print("  [SKIP] No distributors found in network")
+        return
+
+    for hub in distributors:
+        result = check_reachability(graph, hub)
+
+        if result['success']:
+            reachable_count = len(result['reachable'])
+            unreachable_count = len(result['unreachable'])
+            total = reachable_count + unreachable_count
+
+            print(f"\n  Hub: {hub}")
+            print(f"    Status: {result['message']}")
+            print(f"    Reachable: {reachable_count}/{total} delivery points")
+
+            if result['unreachable']:
+                print(f"    WARNING: Cannot reach {result['unreachable']}")
+        else:
+            print(f"\n  Hub: {hub}")
+            print(f"    ERROR: {result['message']}")
 
 
-# This runs when you execute: python main.py
+def test_f2_routing(graph):
+    """Test F2: Efficient Routes"""
+    print_subheader("F2: EFFICIENT FLIGHT ROUTES (Dijkstra)")
+
+    distributors = graph.get_nodes_by_type("distributor")
+    deliveries = graph.get_nodes_by_type("delivery")
+
+    if not distributors or not deliveries:
+        print("  [SKIP] Need at least one hub and one delivery point")
+        return
+
+    hub = distributors[0]
+    print(f"\n  Finding routes from: {hub}")
+
+    # test a few sample routes
+    for delivery in deliveries[:3]:  # limit to first 3 for brevity
+        result = find_efficient_route(graph, hub, delivery)
+
+        if result['success']:
+            path_str = " -> ".join(result['path'])
+            print(f"\n    {delivery}:")
+            print(f"      Energy: {result['cost']} units")
+            print(f"      Path: {path_str}")
+        else:
+            print(f"\n    {delivery}: NO PATH")
+
+
+def test_f3_capacity(graph):
+    """Test F3: Delivery Capacity"""
+    print_subheader("F3: DELIVERY CAPACITY (Max Flow)")
+
+    distributors = graph.get_nodes_by_type("distributor")
+    deliveries = graph.get_nodes_by_type("delivery")
+
+    if not distributors or not deliveries:
+        print("  [SKIP] Need at least one hub and one delivery point")
+        return
+
+    hub = distributors[0]
+    print(f"\n  Calculating capacity from: {hub}")
+
+    # capacity to individual delivery points (sample first 3)
+    print(f"\n  Individual delivery capacity:")
+    for delivery in deliveries[:3]:
+        result = calculate_delivery_capacity(graph, hub, delivery)
+        print(f"    {delivery}: {result['max_drones_per_hour']} drones/hour")
+
+    # capacity to entire area
+    if len(deliveries) > 1:
+        area_result = calculate_area_capacity(graph, hub, deliveries)
+        print(f"\n  Total area capacity (all {len(deliveries)} delivery points):")
+        print(f"    {area_result['max_drones_per_hour']} drones/hour")
+
+
+def main():
+    print_header("Nova Schilda Drone Network - Feature Testing")
+
+    # ========================================
+    # Load Network
+    # ========================================
+    print("\n  Loading network from data/network.json...")
+
+    try:
+        graph = load_graph_from_json_file("data/network.json")
+        print(f"  ✓ Loaded {graph.node_count()} nodes, {graph.edge_count()} edges")
+
+        # show network composition
+        distributors = graph.get_nodes_by_type("distributor")
+        deliveries = graph.get_nodes_by_type("delivery")
+        charging = graph.get_nodes_by_type("charging")
+
+        print(f"\n  Network composition:")
+        print(f"    Hubs: {len(distributors)} {distributors}")
+        print(f"    Deliveries: {len(deliveries)} {deliveries}")
+        print(f"    Charging: {len(charging)} {charging}")
+
+    except Exception as e:
+        print(f"  ✗ ERROR loading network: {e}")
+        return
+
+    # ========================================
+    # Run Feature Tests
+    # ========================================
+    try:
+        test_f1_reachability(graph)
+    except Exception as e:
+        print(f"\n  [ERROR in F1]: {e}")
+
+    try:
+        test_f2_routing(graph)
+    except Exception as e:
+        print(f"\n  [ERROR in F2]: {e}")
+
+    try:
+        test_f3_capacity(graph)
+    except Exception as e:
+        print(f"\n  [ERROR in F3]: {e}")
+
+    # ========================================
+    # Summary
+    # ========================================
+    print_header("Testing Complete")
+    print("\n  To run full test suite:")
+    print("    python -m unittest discover tests/")
+    print("\n  To test specific feature:")
+    print("    python -m unittest tests.test_f1")
+    print("    python -m unittest tests.test_f2")
+    print("    python -m unittest tests.test_f3")
+    print()
+
+
 if __name__ == "__main__":
     main()
