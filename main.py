@@ -11,6 +11,7 @@ from features.F1 import check_reachability, bfs, check_all_hubs
 from features.F2 import find_efficient_route, find_all_routes_from_hub
 from features.F3 import calculate_delivery_capacity, calculate_area_capacity
 from features.F4 import analyze_resilience
+from features.F6 import calculate_infrastructure_cost
 
 def print_header(title):
     """Print a formatted section header"""
@@ -128,6 +129,21 @@ def test_f4_resilience(graph):
     else:
         print("  ✓ Network is highly resilient (no single points of failure).")
 
+def test_f6_infrastructure(graph):
+    """Test F6: Communication Infrastructure (MST)"""
+    print_subheader("F6: COMMUNICATION INFRASTRUCTURE (Prim's MST)")
+    
+    result = calculate_infrastructure_cost(graph)
+    
+    print(f"\n  Status: {result['message']}")
+    print(f"  Connected Stations: {result['coverage']}")
+    
+    if result['is_fully_connected']:
+        print("\n  Proposed Cabling Connections (MST):")
+        for u, v, cost in result['mst_edges']:
+            print(f"    - Link {u} <-> {v} (Cost: {cost})")
+    else:
+        print("\n  ERROR: Cannot connect all stations. Network is partitioned.")
 
 
 def main():
@@ -179,6 +195,11 @@ def main():
     except Exception as e:
         print(f"\n  [ERROR in F4]: {e}")
     
+    try:
+        test_f6_infrastructure(graph)
+    except Exception as e:
+        print(f"\n  [ERROR in F6]: {e}")
+   
     # ========================================
     # Summary
     # ========================================
@@ -190,6 +211,7 @@ def main():
     print("    python -m unittest tests.test_f2")
     print("    python -m unittest tests.test_f3")
     print("    python -m unittest tests.test_f4")
+    print("    python -m unittest tests.test_f6")
     print()
 
 
