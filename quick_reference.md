@@ -579,7 +579,7 @@ Problem Type: e.g., shortest path, max flow, etc.
 
 ---
 
-## 🚀 Quick Commands
+## Quick Commands
 
 ```bash
 # run main demo
@@ -603,10 +603,5 @@ pip install networkx matplotlib
 
 ---
 
-**For more details, see:**
 
-- [CLAUDE.md](CLAUDE.md) - Full project context
-- [PROJECT_GAP_ANALYSIS.md](PROJECT_GAP_ANALYSIS.md) - What's missing
-- [REVIEW_SUMMARY.md](REVIEW_SUMMARY.md) - Quick overview
 
-**Happy coding! 🚀**
