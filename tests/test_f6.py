@@ -41,13 +41,13 @@ class TestF6Infrastructure(unittest.TestCase):
         g.add_node("A", "hub")
         g.add_node("B", "delivery")
         g.add_node("C", "delivery")
-        
+
         g.add_edge("A", "B", energy=10, bidirectional=True)
         g.add_edge("A", "C", energy=5, bidirectional=True)
         g.add_edge("B", "C", energy=20, bidirectional=True)
-        
+
         result = calculate_infrastructure_cost(g)
-        
+
         self.assertTrue(result['success'])
         self.assertTrue(result['is_fully_connected'])
         self.assertEqual(result['total_cost'], 15)
@@ -60,7 +60,7 @@ class TestF6Infrastructure(unittest.TestCase):
         """
         graph = self.load_graph("network.json")
         result = calculate_infrastructure_cost(graph)
-        
+
         self.assertTrue(result['success'])
         self.assertTrue(result['is_fully_connected'])
         # Ensure we have N-1 edges for a connected graph of N nodes
@@ -74,10 +74,10 @@ class TestF6Infrastructure(unittest.TestCase):
         """
         graph = self.load_graph("disconnected_network.json")
         result = calculate_infrastructure_cost(graph)
-        
+
         self.assertTrue(result['success'])
         self.assertFalse(result['is_fully_connected'])
-        
+
         # Verify it successfully built a tree for at least ONE component
         self.assertGreater(len(result['mst_edges']), 0)
         self.assertLess(len(result['mst_edges']), graph.node_count() - 1)
@@ -90,10 +90,10 @@ class TestF6Infrastructure(unittest.TestCase):
         """
         graph = self.load_graph("resilience_network.json")
         result = calculate_infrastructure_cost(graph)
-        
+
         self.assertTrue(result['success'])
         self.assertTrue(result['is_fully_connected'])
-        
+
         # Calculate total weight of unique edges in graph
         total_graph_weight = 0
         seen_edges = set()
@@ -103,14 +103,14 @@ class TestF6Infrastructure(unittest.TestCase):
                 if edge_key not in seen_edges:
                     total_graph_weight += edge.energy
                     seen_edges.add(edge_key)
-        
+
         self.assertEqual(result['total_cost'], total_graph_weight)
 
     def test_medium_network(self):
         """Test medium_network.json (Complex connected graph)"""
         graph = self.load_graph("medium_network.json")
         result = calculate_infrastructure_cost(graph)
-        
+
         self.assertTrue(result['success'])
         self.assertTrue(result['is_fully_connected'])
 
@@ -118,7 +118,7 @@ class TestF6Infrastructure(unittest.TestCase):
         """Test bottleneck_network.json"""
         graph = self.load_graph("bottleneck_network.json")
         result = calculate_infrastructure_cost(graph)
-        
+
         self.assertTrue(result['success'])
         self.assertTrue(result['is_fully_connected'])
 

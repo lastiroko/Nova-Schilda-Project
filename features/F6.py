@@ -41,11 +41,11 @@ def prim_mst(graph):
 
     # Start from the first available node
     start_node = list(graph.nodes.keys())[0]
-    
+
     visited = set([start_node])
     mst_edges = []
     total_cost = 0
-    
+
     # Priority Queue: (cost, from_node, to_node)
     # Initialize with edges from the start node
     edges_pq = []
@@ -95,9 +95,9 @@ def calculate_infrastructure_cost(graph):
         dict: Report on the communication infrastructure
     """
     result = prim_mst(graph)
-    
+
     status_msg = "Optimization successful" if result['connected'] else "Warning: Graph is disconnected"
-    
+
     return {
         'success': True,
         'total_cost': result['total_cost'],

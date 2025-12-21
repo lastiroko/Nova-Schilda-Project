@@ -18,12 +18,12 @@ sys.path.append('..')
 from src.Graph.graph import Graph
 
 
-def dijkstra(graph, start_id, target_id):
+def dijkstra(graph: Graph, start_id, target_id):
     """
     Find the minimum-energy path from start to target.
 
     Args:
-        graph (Graph): The drone network
+        graph (Graph): our network
         start_id (str): Starting node ID (e.g., hub)
         target_id (str): Target node ID (e.g., delivery point)
 
@@ -119,7 +119,7 @@ def reconstruct_path(previous, start_id, target_id):
     return path
 
 
-def find_efficient_route(graph, hub_id, delivery_id):
+def find_efficient_route(graph: Graph, hub_id, delivery_id):
     """
     F2 Main Function: Find the most energy-efficient route.
 
@@ -149,7 +149,7 @@ def find_efficient_route(graph, hub_id, delivery_id):
     }
 
 
-def find_all_routes_from_hub(graph, hub_id):
+def find_all_routes_from_hub(graph: Graph, hub_id):
     """
     Find optimal routes from hub to all delivery points.
 

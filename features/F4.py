@@ -4,7 +4,7 @@ F4: Network Resilience - Bridge Detection & Connectivity Check
 Identifies critical flight corridors (bridges) whose removal would
 disconnect the network, and checks if the network is already fragmented.
 
-Algorithm: 
+Algorithm:
 1. Tarjan's Bridge-Finding Algorithm (DFS based) for bridges.
 2. BFS/DFS for counting connected components.
 
@@ -23,32 +23,32 @@ from collections import deque
 def count_connected_components(graph):
     """
     Count the number of disjoint sub-graphs (islands) in the network.
-    
+
     Args:
         graph (Graph): The drone network
-        
+
     Returns:
         int: Number of connected components
     """
     visited = set()
     count = 0
-    
+
     for node_id in graph.nodes:
         if node_id not in visited:
             # Found a new component
             count += 1
-            
+
             # BFS to visit all nodes in this component
             queue = deque([node_id])
             visited.add(node_id)
-            
+
             while queue:
                 current = queue.popleft()
                 for neighbor, edge in graph.get_neighbors(current):
                     if neighbor not in visited and not edge.restricted:
                         visited.add(neighbor)
                         queue.append(neighbor)
-                        
+
     return count
 
 def find_bridges(graph):
@@ -103,11 +103,11 @@ def analyze_resilience(graph):
     # 1. Check basic connectivity (Is it already split?)
     num_components = count_connected_components(graph)
     is_connected = num_components == 1
-    
+
     # 2. Find critical bridges
     bridges = find_bridges(graph)
     total_edges = graph.edge_count() // 2
-    
+
     # 3. Calculate Score
     if total_edges == 0:
         resilience_score = 0
@@ -121,7 +121,7 @@ def analyze_resilience(graph):
     status_parts = []
     if num_components > 1:
         status_parts.append(f"CRITICAL: Network fragmented into {num_components} parts.")
-    
+
     if bridges:
         status_parts.append(f"Found {len(bridges)} single points of failure.")
     else:

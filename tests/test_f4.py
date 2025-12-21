@@ -38,7 +38,7 @@ class TestF4Resilience(unittest.TestCase):
         """
         graph = self.load_graph("resilience_network.json")
         result = analyze_resilience(graph)
-        
+
         # All edges in a linear chain are bridges
         self.assertEqual(result['bridge_count'], result['total_edges'])
         self.assertEqual(result['resilience_score'], 0.0)
@@ -50,7 +50,7 @@ class TestF4Resilience(unittest.TestCase):
         """
         graph = self.load_graph("simple_network.json")
         result = analyze_resilience(graph)
-        
+
         # Expecting successful analysis
         self.assertTrue(result['success'])
         # It's not a perfect line, so score > 0
@@ -64,7 +64,7 @@ class TestF4Resilience(unittest.TestCase):
         """
         graph = self.load_graph("disconnected_network.json")
         result = analyze_resilience(graph)
-        
+
         self.assertTrue(result['success'])
         # Bridges can exist inside the separate components
         self.assertIsInstance(result['bridges'], list)
@@ -76,7 +76,7 @@ class TestF4Resilience(unittest.TestCase):
         """
         graph = self.load_graph("medium_network.json")
         result = analyze_resilience(graph)
-        
+
         self.assertTrue(result['success'])
         # Just ensure it runs and produces a valid score
         self.assertTrue(0 <= result['resilience_score'] <= 100)
@@ -97,11 +97,11 @@ class TestF4Resilience(unittest.TestCase):
         g.add_node("A", "distributor")
         g.add_node("B", "delivery")
         g.add_node("C", "delivery")
-        
+
         g.add_edge("A", "B", bidirectional=True)
         g.add_edge("B", "C", bidirectional=True)
         g.add_edge("C", "A", bidirectional=True)
-        
+
         bridges = find_bridges(g)
         self.assertEqual(len(bridges), 0)
 

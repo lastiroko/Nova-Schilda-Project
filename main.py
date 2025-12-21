@@ -115,14 +115,14 @@ def test_f3_capacity(graph):
 def test_f4_resilience(graph):
     """Test F4: Network Resilience (Bridge Detection)"""
     print_subheader("F4: NETWORK RESILIENCE (Bridge Detection)")
-    
+
     # Run the analysis
     result = analyze_resilience(graph)
-    
+
     # Print formatted results
     print(f"\n  Resilience Score: {result['resilience_score']}%")
     print(f"  Critical Bridges Identified: {result['bridge_count']}")
-    
+
     if result['bridges']:
         print("  WARNING: The following connections are single points of failure:")
         for u, v in result['bridges']:
@@ -133,12 +133,12 @@ def test_f4_resilience(graph):
 def test_f6_infrastructure(graph):
     """Test F6: Communication Infrastructure (MST)"""
     print_subheader("F6: COMMUNICATION INFRASTRUCTURE (Prim's MST)")
-    
+
     result = calculate_infrastructure_cost(graph)
-    
+
     print(f"\n  Status: {result['message']}")
     print(f"  Connected Stations: {result['coverage']}")
-    
+
     if result['is_fully_connected']:
         print("\n  Proposed Cabling Connections (MST):")
         for u, v, cost in result['mst_edges']:
@@ -149,13 +149,13 @@ def test_f6_infrastructure(graph):
 def test_f5_optimization(graph):
     """Test F5: Optimize Charging Placement"""
     print_subheader("F5: CHARGING STATION OPTIMIZATION")
-    
+
     # Try to place 1 new station
     k = 1
     print(f"  Attempting to find optimal location for {k} new station(s)...")
-    
+
     result = optimize_charging_placement(graph, k_stations=k)
-    
+
     if result['success']:
         print(f"\n  Recommendation: Place new charger at {result['new_placements']}")
         print(f"  Impact:")
@@ -214,17 +214,17 @@ def main():
         test_f4_resilience(graph)
     except Exception as e:
         print(f"\n  [ERROR in F4]: {e}")
-    
+
     try:
         test_f5_optimization(graph)
     except Exception as e:
         print(f"\n  [ERROR in F5]: {e}")
-    
+
     try:
         test_f6_infrastructure(graph)
     except Exception as e:
         print(f"\n  [ERROR in F6]: {e}")
-   
+
     # ========================================
     # Summary
     # ========================================

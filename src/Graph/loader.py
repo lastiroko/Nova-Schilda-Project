@@ -1,4 +1,3 @@
-# src/graph/loader.py
 """
 Load a JSON network file into graph.py
 """
