@@ -17,7 +17,7 @@ sys.path.append('..')
 
 from src.Graph.graph import Graph
 
-def prim_mst(graph):
+def prim_mst(graph: Graph):
     """
     Construct a Minimum Spanning Tree (MST) using Prim's algorithm.
 
@@ -84,7 +84,7 @@ def prim_mst(graph):
         'total_nodes': graph.node_count()
     }
 
-def calculate_infrastructure_cost(graph):
+def calculate_infrastructure_cost(graph: Graph):
     """
     F6 Main Function: Calculate communication network cost.
 

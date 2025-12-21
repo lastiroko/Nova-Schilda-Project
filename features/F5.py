@@ -19,7 +19,7 @@ sys.path.append('..')
 from src.Graph.graph import Graph
 from features.F2 import dijkstra
 
-def get_distance_to_nearest_charger(graph, node_id, charging_stations):
+def get_distance_to_nearest_charger(graph: Graph, node_id, charging_stations):
     """
     Find the energy cost to the closest charging station from a given node.
     """
@@ -33,7 +33,7 @@ def get_distance_to_nearest_charger(graph, node_id, charging_stations):
 
     return min_dist
 
-def calculate_network_score(graph, charging_stations):
+def calculate_network_score(graph: Graph, charging_stations):
     """
     Calculate the average distance from all delivery/hub nodes
     to their nearest charging station.
@@ -72,7 +72,7 @@ def calculate_network_score(graph, charging_stations):
 
     return avg_dist
 
-def optimize_charging_placement(graph, k_stations=1):
+def optimize_charging_placement(graph: Graph, k_stations=1):
     """
     F5 Main Function: Suggest k new charging station locations.
 

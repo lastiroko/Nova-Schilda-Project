@@ -20,7 +20,7 @@ sys.path.append('..')
 from src.Graph.graph import Graph
 from collections import deque
 
-def count_connected_components(graph):
+def count_connected_components(graph: Graph):
     """
     Count the number of disjoint sub-graphs (islands) in the network.
 
@@ -51,7 +51,7 @@ def count_connected_components(graph):
 
     return count
 
-def find_bridges(graph):
+def find_bridges(graph: Graph):
     """
     Find all bridges (critical edges) in the network using Tarjan's Algorithm.
 
@@ -90,7 +90,7 @@ def find_bridges(graph):
 
     return bridges
 
-def analyze_resilience(graph):
+def analyze_resilience(graph: Graph):
     """
     F4 Main Function: Analyze network resilience.
 

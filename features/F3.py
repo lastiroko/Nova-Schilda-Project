@@ -19,7 +19,7 @@ sys.path.append('..')
 from src.Graph.graph import Graph
 
 
-def edmonds_karp(graph, source_id, sink_id):
+def edmonds_karp(graph: Graph, source_id, sink_id):
     """
     Find maximum flow from source to sink using Edmonds-Karp algorithm
 
@@ -72,7 +72,7 @@ def edmonds_karp(graph, source_id, sink_id):
     return max_flow
 
 
-def build_residual_graph(graph):
+def build_residual_graph(graph: Graph):
     """
     Build initial residual graph from the original graph.
 
@@ -201,7 +201,7 @@ def update_residual(residual, parent, source_id, sink_id, flow):
         current = prev
 
 
-def calculate_delivery_capacity(graph, hub_id, delivery_id):
+def calculate_delivery_capacity(graph: Graph, hub_id, delivery_id):
     """
     F3 Main Function: Calculate delivery capacity to a single point.
 
@@ -224,7 +224,7 @@ def calculate_delivery_capacity(graph, hub_id, delivery_id):
     }
 
 
-def calculate_area_capacity(graph, hub_id, delivery_ids):
+def calculate_area_capacity(graph: Graph, hub_id, delivery_ids):
     """
     Calculate delivery capacity to an urban area (multiple delivery points).
 
