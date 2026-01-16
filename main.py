@@ -1,9 +1,15 @@
 """
 Nova Schilda Drone Network Planning Tool
 Feature Testing Runner - Quick verification of all implemented features
+
+Usage:
+    python main.py                    # Test with default network.json
+    python main.py data/drone_testdata_1.json   # Test with specific file
+    python main.py --all              # Test all data files
 """
 
 import sys
+import os
 sys.path.insert(0, '.')  # ensure we can import from current directory
 
 from src.Graph.loader import load_graph_from_json_file
@@ -166,27 +172,31 @@ def test_f5_optimization(graph):
         print(f"  Optimization failed: {result['message']}")
 
 
-def main():
-    print_header("Nova Schilda Drone Network - Feature Testing")
+def run_tests_on_file(filepath):
+    """Run all feature tests on a single data file."""
+    print_header(f"Testing: {filepath}")
 
     # ========================================
     # Load Network
     # ========================================
-    print("\n  Loading network from data/network.json...")
+    print(f"\n  Loading network from {filepath}...")
 
     try:
-        graph = load_graph_from_json_file("data/network.json")
+        graph = load_graph_from_json_file(filepath)
         print(f"  [OK] Loaded {graph.node_count()} nodes, {graph.edge_count()} edges")
 
         # show network composition
         distributors = graph.get_nodes_by_type("distributor")
         deliveries = graph.get_nodes_by_type("delivery")
         charging = graph.get_nodes_by_type("charging")
+        relays = graph.get_nodes_by_type("relay")
 
         print(f"\n  Network composition:")
-        print(f"    Hubs: {len(distributors)} {distributors}")
-        print(f"    Deliveries: {len(deliveries)} {deliveries}")
-        print(f"    Charging: {len(charging)} {charging}")
+        print(f"    Hubs: {len(distributors)} {distributors[:5]}{'...' if len(distributors) > 5 else ''}")
+        print(f"    Deliveries: {len(deliveries)} {deliveries[:5]}{'...' if len(deliveries) > 5 else ''}")
+        print(f"    Charging: {len(charging)} {charging[:5]}{'...' if len(charging) > 5 else ''}")
+        if relays:
+            print(f"    Relays: {len(relays)} {relays[:5]}{'...' if len(relays) > 5 else ''}")
 
     except Exception as e:
         print(f"  [ERROR] Loading network: {e}")
@@ -225,10 +235,53 @@ def main():
     except Exception as e:
         print(f"\n  [ERROR in F6]: {e}")
 
+
+def main():
+    # available test data files
+    test_files = [
+        "data/network.json",
+        "data/drone_testdata_1.json",
+        "data/drone_testdata_2.json",
+    ]
+
+    # parse command line arguments
+    if len(sys.argv) > 1:
+        arg = sys.argv[1]
+
+        if arg == "--all":
+            # test all available files
+            for filepath in test_files:
+                if os.path.exists(filepath):
+                    run_tests_on_file(filepath)
+                else:
+                    print(f"\n  [SKIP] File not found: {filepath}")
+        elif arg == "--help" or arg == "-h":
+            print(__doc__)
+            return
+        else:
+            # test specific file
+            if os.path.exists(arg):
+                run_tests_on_file(arg)
+            else:
+                print(f"  [ERROR] File not found: {arg}")
+                return
+    else:
+        # default: test with professor's first test file
+        default_file = "data/drone_testdata_1.json"
+        if os.path.exists(default_file):
+            run_tests_on_file(default_file)
+        else:
+            # fallback to original network.json
+            run_tests_on_file("data/network.json")
+
     # ========================================
     # Summary
     # ========================================
     print_header("Testing Complete")
+    print("\n  Usage:")
+    print("    python main.py                              # Test drone_testdata_1.json")
+    print("    python main.py data/drone_testdata_2.json   # Test specific file")
+    print("    python main.py --all                        # Test all data files")
     print("\n  To run full test suite:")
     print("    python -m unittest discover tests/")
     print("\n  To test specific feature:")
