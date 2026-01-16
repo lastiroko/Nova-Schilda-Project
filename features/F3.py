@@ -12,11 +12,11 @@ Time Complexity: O(V * E^2)
 Space Complexity: O(V + E) for residual graph
 """
 
-from collections import deque
 import sys
 sys.path.append('..')
 
 from src.Graph.graph import Graph
+from src.algorithms.bfs import bfs_find_path
 
 
 def edmonds_karp(graph: Graph, source_id, sink_id):
@@ -105,44 +105,6 @@ def build_residual_graph(graph: Graph):
                 residual[neighbor_id][node_id] = 0
 
     return residual
-
-
-def bfs_find_path(residual, source_id, sink_id):
-    """
-    Use BFS to find a path from source to sink with available capacity.
-
-    Args:
-        residual (dict): Residual graph
-        source_id (str): Source node
-        sink_id (str): Sink node
-
-    Returns:
-        dict: parent pointers if path found, None otherwise
-    """
-    parent = {source_id: None}
-    visited = {source_id}
-    queue = deque([source_id])
-
-    while queue:
-        current = queue.popleft()
-
-        # check all neighbors in residual graph
-        if current not in residual:
-            continue
-
-        for neighbor, capacity in residual[current].items():
-            # only consider edges with available capacity
-            if neighbor not in visited and capacity > 0:
-                visited.add(neighbor)
-                parent[neighbor] = current
-                queue.append(neighbor)
-
-                # found sink - return path
-                if neighbor == sink_id:
-                    return parent
-
-    # no path to sink
-    return None
 
 
 def find_bottleneck(residual, parent, source_id, sink_id):

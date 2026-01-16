@@ -11,61 +11,11 @@ Space Complexity: O(V)
 Problem Type: Graph Traversal / Connectivity Check
 """
 
-from collections import deque
 import sys
 sys.path.append('..')
 
 from src.Graph.graph import Graph
-
-
-def bfs(graph, start_id):
-    """
-    Perform breadth-first search to find all nodes reachable from start.
-
-    Args:
-        graph (Graph): The drone network
-        start_id (str): Starting node ID (typically a distribution hub)
-
-    Returns:
-        set: Set of all node IDs reachable from start
-
-    How it works:
-        1. Initialize queue with start node
-        2. Mark start as visited
-        3. Process each node: explore all unvisited neighbors
-        4. Continue until queue is empty
-    """
-    # check if start node exists
-    if not graph.has_node(start_id):
-        return set()
-
-    # track visited nodes
-    # initialize a set with the start node and a queue containing only start
-    visited = {start_id}
-
-    # queue for BFS (FIFO: first in, first out)
-    queue = deque([start_id])
-
-    # process nodes level by level
-    while queue:
-        # get next node to process
-        current = queue.popleft()
-
-        # explore all neighbors
-        for neighbor_id, edge in graph.get_neighbors(current):
-            # skip restricted edges (no-fly zones)
-            if edge.restricted:
-                continue
-
-            # skip already visited nodes
-            if neighbor_id in visited:
-                continue
-
-            # mark as visited and add to queue
-            visited.add(neighbor_id)
-            queue.append(neighbor_id)
-
-    return visited
+from src.algorithms.bfs import bfs_reachable
 
 
 def check_reachability(graph, hub_id):
@@ -95,7 +45,7 @@ def check_reachability(graph, hub_id):
         }
 
     # find all reachable nodes using BFS
-    visited = bfs(graph, hub_id)
+    visited = bfs_reachable(graph, hub_id)
 
     # get all delivery points in the network
     all_deliveries = graph.get_nodes_by_type('delivery')

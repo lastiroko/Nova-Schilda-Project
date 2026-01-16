@@ -13,7 +13,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 
 from src.Graph.graph import Graph
 from src.Graph.loader import load_graph_from_json_file
-from features.F2 import dijkstra, find_efficient_route, find_all_routes_from_hub, reconstruct_path
+from features.F2 import find_efficient_route, find_all_routes_from_hub
+from src.algorithms.dijkstra import dijkstra, reconstruct_path
 
 
 class TestF2Dijkstra(unittest.TestCase):

@@ -4,6 +4,8 @@ F5: Optimize Charging Station Placement - Greedy Facility Location
 Places k new charging stations to minimize the average energy cost
 for drones to reach a charger.
 
+Calculates the network score (average distance from all delivery/hub nodes to their nearest charger)
+
 Algorithm: Greedy Heuristic (Facility Location)
 - Reference: SDI-WS25-FLC-new _L10.pdf (Lecture 10), Slide 23
 - Iteratively selects the best location that minimizes total network distance.
@@ -17,7 +19,8 @@ import sys
 sys.path.append('..')
 
 from src.Graph.graph import Graph
-from features.F2 import dijkstra
+from src.algorithms.dijkstra import dijkstra
+
 
 def get_distance_to_nearest_charger(graph: Graph, node_id, charging_stations):
     """
@@ -32,6 +35,7 @@ def get_distance_to_nearest_charger(graph: Graph, node_id, charging_stations):
             min_dist = cost
 
     return min_dist
+
 
 def calculate_network_score(graph: Graph, charging_stations):
     """
@@ -71,6 +75,7 @@ def calculate_network_score(graph: Graph, charging_stations):
         return avg_dist + (1000 * (1.0 - coverage_ratio))
 
     return avg_dist
+
 
 def optimize_charging_placement(graph: Graph, k_stations=1):
     """

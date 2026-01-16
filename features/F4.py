@@ -6,7 +6,7 @@ disconnect the network, and checks if the network is already fragmented.
 
 Algorithm:
 1. Tarjan's Bridge-Finding Algorithm (DFS based) for bridges.
-2. BFS/DFS for counting connected components.
+2. BFS for counting connected components.
 
 Time Complexity: O(V + E)
 Space Complexity: O(V)
@@ -18,7 +18,8 @@ import sys
 sys.path.append('..')
 
 from src.Graph.graph import Graph
-from collections import deque
+from src.algorithms.bfs import bfs_reachable
+
 
 def count_connected_components(graph: Graph):
     """
@@ -35,21 +36,13 @@ def count_connected_components(graph: Graph):
 
     for node_id in graph.nodes:
         if node_id not in visited:
-            # Found a new component
+            # found a new component - use BFS to visit all nodes in it
             count += 1
-
-            # BFS to visit all nodes in this component
-            queue = deque([node_id])
-            visited.add(node_id)
-
-            while queue:
-                current = queue.popleft()
-                for neighbor, edge in graph.get_neighbors(current):
-                    if neighbor not in visited and not edge.restricted:
-                        visited.add(neighbor)
-                        queue.append(neighbor)
+            component = bfs_reachable(graph, node_id)
+            visited.update(component)
 
     return count
+
 
 def find_bridges(graph: Graph):
     """
@@ -89,6 +82,7 @@ def find_bridges(graph: Graph):
             dfs(node_id)
 
     return bridges
+
 
 def analyze_resilience(graph: Graph):
     """

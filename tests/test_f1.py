@@ -12,7 +12,8 @@ import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from src.Graph.loader import load_graph_from_json_file
-from features.F1 import check_reachability, bfs, check_all_hubs
+from features.F1 import check_reachability, check_all_hubs
+from src.algorithms.bfs import bfs_reachable as bfs
 
 
 class TestF1Reachability(unittest.TestCase):

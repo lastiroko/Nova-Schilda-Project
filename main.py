@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, '.')  # ensure we can import from current directory
 
 from src.Graph.loader import load_graph_from_json_file
-from features.F1 import check_reachability, bfs, check_all_hubs
+from features.F1 import check_reachability, check_all_hubs
 from features.F2 import find_efficient_route, find_all_routes_from_hub
 from features.F3 import calculate_delivery_capacity, calculate_area_capacity
 from features.F4 import analyze_resilience
@@ -128,7 +128,7 @@ def test_f4_resilience(graph):
         for u, v in result['bridges']:
             print(f"    - Corridor {u} <-> {v}")
     else:
-        print("  ✓ Network is highly resilient (no single points of failure).")
+        print("  [OK] Network is highly resilient (no single points of failure).")
 
 def test_f6_infrastructure(graph):
     """Test F6: Communication Infrastructure (MST)"""
@@ -176,7 +176,7 @@ def main():
 
     try:
         graph = load_graph_from_json_file("data/network.json")
-        print(f"  ✓ Loaded {graph.node_count()} nodes, {graph.edge_count()} edges")
+        print(f"  [OK] Loaded {graph.node_count()} nodes, {graph.edge_count()} edges")
 
         # show network composition
         distributors = graph.get_nodes_by_type("distributor")
@@ -189,7 +189,7 @@ def main():
         print(f"    Charging: {len(charging)} {charging}")
 
     except Exception as e:
-        print(f"  ✗ ERROR loading network: {e}")
+        print(f"  [ERROR] Loading network: {e}")
         return
 
     # ========================================
