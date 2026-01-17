@@ -62,10 +62,6 @@ The drone network is modeled as a **weighted directed graph** using an **adjacen
 - Efficient neighbor lookup: O(degree of node)
 - Easy iteration over neighbors (crucial for BFS, DFS, Dijkstra)
 
-**Alternative Considered:** Adjacency Matrix
-- Rejected because most entries would be empty, wasting space
-- Only advantage is O(1) edge lookup, which we rarely need
-
 ### 3.2 Node Representation
 
 Each node represents a location in the network with the following properties:
@@ -144,18 +140,7 @@ This function verifies whether all assigned delivery points in a given drone net
 | `deque` (Queue) | BFS frontier | O(1) append and popleft operations |
 | `set` (visited) | Track visited nodes | O(1) membership testing |
 
-#### 4.1.5 Alternative Approaches Considered
-
-**Depth-First Search (DFS):**
-- Would also work for reachability
-- BFS preferred because it finds nodes in order of distance from source
-- Either achieves O(V + E) complexity
-
-**Floyd-Warshall:**
-- Could compute all-pairs reachability
-- Rejected: O(V^3) is excessive when we only need single-source reachability
-
-#### 4.1.6 Complexity Analysis
+#### 4.1.5 Complexity Analysis
 
 | Metric | Complexity | Explanation |
 |--------|------------|-------------|
@@ -164,7 +149,7 @@ This function verifies whether all assigned delivery points in a given drone net
 
 Where V = number of nodes, E = number of edges.
 
-#### 4.1.7 Input/Output Example
+#### 4.1.6 Input/Output Example
 
 **Input:**
 ```python
@@ -229,30 +214,14 @@ This function enables the calculation of efficient single-delivery routes for dr
 | `dict` (previous) | Path reconstruction | O(1) parent pointer storage |
 | `set` (visited) | Skip processed nodes | O(1) membership testing |
 
-#### 4.2.5 Alternative Approaches Considered
-
-**Bellman-Ford:**
-- Handles negative edge weights
-- Rejected: Our edge weights (energy) are always positive
-- Time complexity O(V * E) is worse than Dijkstra
-
-**A* Search:**
-- Could be faster with good heuristic (e.g., Euclidean distance)
-- Rejected for simplicity; Dijkstra is sufficient for our network sizes
-- Would require careful heuristic design to guarantee optimality
-
-**Floyd-Warshall:**
-- Computes all-pairs shortest paths
-- Rejected: O(V^3) is excessive; we only need single-source queries
-
-#### 4.2.6 Complexity Analysis
+#### 4.2.5 Complexity Analysis
 
 | Metric | Complexity | Explanation |
 |--------|------------|-------------|
 | Time | O((V + E) log V) | Each vertex extracted once (log V), each edge relaxed once (log V for heap update) |
 | Space | O(V) | Distance array, parent array, priority queue |
 
-#### 4.2.7 Input/Output Example
+#### 4.2.6 Input/Output Example
 
 **Input:**
 ```python
@@ -317,28 +286,14 @@ Reverse edges are crucial because our first path choice might not be optimal. By
 | `deque` (queue) | BFS for augmenting paths | O(1) operations |
 | `dict` (parent) | Path reconstruction | O(1) parent pointer storage |
 
-#### 4.3.5 Alternative Approaches Considered
-
-**Dinic's Algorithm:**
-- Faster: O(V^2 * E) time complexity
-- Rejected: More complex to implement; Edmonds-Karp is sufficient
-
-**Push-Relabel:**
-- Often faster in practice
-- Rejected: More complex; harder to debug and verify
-
-**Ford-Fulkerson with DFS:**
-- Simpler but not polynomial for arbitrary capacities
-- Rejected: BFS variant (Edmonds-Karp) guarantees polynomial time
-
-#### 4.3.6 Complexity Analysis
+#### 4.3.5 Complexity Analysis
 
 | Metric | Complexity | Explanation |
 |--------|------------|-------------|
 | Time | O(V * E^2) | At most O(V * E) augmenting paths, each found in O(E) via BFS |
 | Space | O(V + E) | Residual graph stores edge capacities |
 
-#### 4.3.7 Input/Output Example
+#### 4.3.6 Input/Output Example
 
 **Input (Single Delivery):**
 ```python
@@ -419,24 +374,14 @@ This function enables the identification of critical connections within the netw
 | `list` (bridges) | Store found bridges | O(1) append |
 | Recursion stack | DFS traversal | Implicit via function calls |
 
-#### 4.4.5 Alternative Approaches Considered
-
-**Brute Force (Remove Each Edge):**
-- Remove each edge, check if graph disconnects
-- Rejected: O(E * (V + E)) is far too slow
-
-**Chain Decomposition:**
-- Alternative linear-time algorithm
-- Rejected: Tarjan's is more widely known and equally efficient
-
-#### 4.4.6 Complexity Analysis
+#### 4.4.5 Complexity Analysis
 
 | Metric | Complexity | Explanation |
 |--------|------------|-------------|
 | Time | O(V + E) | Single DFS traversal visits each node and edge once |
 | Space | O(V) | Discovery/low arrays, recursion stack depth at most V |
 
-#### 4.4.7 Input/Output Example
+#### 4.4.6 Input/Output Example
 
 **Input:**
 ```python
@@ -497,21 +442,7 @@ Once the base network is in place, it should be optimized by adding additional c
 | `list` (candidates) | Potential new locations | Iteration over options |
 | Dijkstra calls | Distance computation | Accurate graph distances |
 
-#### 4.5.5 Alternative Approaches Considered
-
-**k-Means Clustering:**
-- Uses Euclidean distance
-- Rejected: Does not respect graph topology; may suggest unreachable locations
-
-**Integer Linear Programming (ILP):**
-- Exact optimal solution
-- Rejected: NP-Hard; infeasible for larger networks
-
-**Local Search:**
-- Iteratively improve placement
-- Could enhance greedy solution but adds complexity
-
-#### 4.5.6 Complexity Analysis
+#### 4.5.5 Complexity Analysis
 
 | Metric | Complexity | Explanation |
 |--------|------------|-------------|
@@ -520,7 +451,7 @@ Once the base network is in place, it should be optimized by adding additional c
 
 Note: This is expensive but acceptable for small k and moderate network sizes.
 
-#### 4.5.7 Input/Output Example
+#### 4.5.6 Input/Output Example
 
 **Input:**
 ```python
@@ -581,25 +512,14 @@ During flight, drones rely on a continuous connection to a central control unit 
 | `set` (visited) | Track nodes in MST | O(1) membership testing |
 | `list` (mst_edges) | Store MST edges | O(1) append |
 
-#### 4.6.5 Alternative Approaches Considered
-
-**Kruskal's Algorithm:**
-- Sort all edges, add if no cycle (using Union-Find)
-- Equally valid; O(E log E) complexity
-- Rejected: Prim's is more natural for our adjacency list representation
-
-**Boruvka's Algorithm:**
-- Good for parallel implementation
-- Rejected: No parallelization needed; Prim's is simpler
-
-#### 4.6.6 Complexity Analysis
+#### 4.6.5 Complexity Analysis
 
 | Metric | Complexity | Explanation |
 |--------|------------|-------------|
 | Time | O(E log V) | Each edge inserted/extracted from heap once |
 | Space | O(V + E) | Priority queue, visited set, MST edge list |
 
-#### 4.6.7 Input/Output Example
+#### 4.6.6 Input/Output Example
 
 **Input:**
 ```python

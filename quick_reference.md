@@ -1798,6 +1798,77 @@ def optimize_charging_placement(graph, k_stations=1):
 
 ---
 
+## 16. Alternative Approaches (Why We Rejected Them)
+
+This section is crucial for oral exams. The professor may ask "Why didn't you use X instead?"
+
+### Graph Representation
+
+| We Used | Alternative | Why Rejected |
+|---------|-------------|--------------|
+| Adjacency List | Adjacency Matrix | Matrix wastes O(V^2) space on sparse graphs. Our drone network is sparse - not every location connects to every other. |
+
+### F1: Reachability (BFS)
+
+| We Used | Alternative | Why Rejected |
+|---------|-------------|--------------|
+| BFS | DFS | Both work for reachability with same O(V+E) complexity. BFS preferred because it finds nodes in order of distance from source (level-by-level). |
+| BFS | Floyd-Warshall | O(V^3) is excessive when we only need single-source reachability. Floyd-Warshall computes all-pairs which we don't need. |
+
+### F2: Shortest Path (Dijkstra)
+
+| We Used | Alternative | Why Rejected |
+|---------|-------------|--------------|
+| Dijkstra | Bellman-Ford | Our edge weights (energy) are always positive. Bellman-Ford handles negative weights but is O(V*E), slower than Dijkstra's O((V+E) log V). |
+| Dijkstra | A* Search | A* could be faster with good heuristic (Euclidean distance). Rejected for simplicity - Dijkstra sufficient for our network sizes. A* requires careful heuristic design. |
+| Dijkstra | Floyd-Warshall | O(V^3) is excessive when we only need single-source queries, not all-pairs. |
+
+### F3: Max Flow (Edmonds-Karp)
+
+| We Used | Alternative | Why Rejected |
+|---------|-------------|--------------|
+| Edmonds-Karp | Dinic's | Dinic's is faster O(V^2*E) but more complex to implement. Edmonds-Karp is sufficient for our network sizes. |
+| Edmonds-Karp | Push-Relabel | Often faster in practice but more complex and harder to debug/verify correctness. |
+| Edmonds-Karp (BFS) | Ford-Fulkerson (DFS) | DFS version is simpler but not polynomial for arbitrary capacities. BFS guarantees polynomial time O(V*E^2). |
+
+### F4: Bridge Detection (Tarjan's)
+
+| We Used | Alternative | Why Rejected |
+|---------|-------------|--------------|
+| Tarjan's DFS | Brute Force | Removing each edge and checking connectivity is O(E*(V+E)), far too slow. Tarjan's achieves O(V+E). |
+| Tarjan's | Chain Decomposition | Also linear time but Tarjan's is more widely known and documented. |
+
+### F5: Charging Optimization (Greedy)
+
+| We Used | Alternative | Why Rejected |
+|---------|-------------|--------------|
+| Greedy Heuristic | k-Means Clustering | k-Means uses Euclidean distance, doesn't respect graph topology. May suggest locations that are unreachable via edges. |
+| Greedy Heuristic | Integer Linear Programming | ILP gives exact optimal solution but k-Median is NP-Hard. Infeasible for larger networks. |
+| Greedy | Local Search | Could enhance greedy solution but adds complexity. Greedy provides good enough approximation. |
+
+### F6: MST (Prim's)
+
+| We Used | Alternative | Why Rejected |
+|---------|-------------|--------------|
+| Prim's | Kruskal's | Both achieve O(E log V). Prim's is more natural for adjacency list representation. Kruskal's requires Union-Find data structure. |
+| Prim's | Boruvka's | Boruvka's good for parallel implementation. No parallelization needed; Prim's is simpler for sequential code. |
+
+### Quick Reference: When to Use What
+
+| Problem Type | Best Algorithm | When to Use Alternative |
+|--------------|----------------|------------------------|
+| Unweighted shortest path | BFS | - |
+| Weighted shortest path (positive) | Dijkstra | Bellman-Ford if negative weights |
+| Weighted shortest path (negative) | Bellman-Ford | Dijkstra if all positive (faster) |
+| All-pairs shortest path | Floyd-Warshall | Multiple Dijkstra if sparse graph |
+| Reachability | BFS or DFS | Either works equally |
+| Max Flow | Edmonds-Karp | Dinic's for very large graphs |
+| MST (dense graph) | Prim's | - |
+| MST (sparse graph) | Kruskal's | - |
+| MST (parallel) | Boruvka's | - |
+
+---
+
 ## Quick Exam Tips
 
 ### If Asked "Where Would You Like to Start?"
