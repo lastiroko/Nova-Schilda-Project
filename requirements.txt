@@ -1,0 +1,13 @@
+# Nova Schilda Drone Network - Requirements
+#
+# Core: No external dependencies (uses Python standard library only)
+#
+# For visualization (optional):
+#   pip install matplotlib networkx
+#
+# Or install all with:
+#   pip install -r requirements.txt
+
+# === VISUALIZATION (Optional) ===
+matplotlib>=3.5.0
+networkx>=2.8.0

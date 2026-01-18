@@ -49,7 +49,10 @@ def load_graph_from_json_file(filepath):
         raw_type = node.get("type", "delivery")
         # map to internal type (handles "hub" -> "distributor")
         node_type = NODE_TYPE_MAP.get(raw_type, raw_type)
-        graph.add_node(node_id, node_type)
+        # get coordinates for visualization
+        x = node.get("x", 0)
+        y = node.get("y", 0)
+        graph.add_node(node_id, node_type, x, y)
 
     # add edges
     for edge in data.get("edges", []):

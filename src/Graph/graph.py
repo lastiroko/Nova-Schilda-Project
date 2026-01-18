@@ -17,16 +17,20 @@ class Node:
     - 'charging': Charging station for drones to recharge
     """
 
-    def __init__(self, node_id, node_type):
+    def __init__(self, node_id, node_type, x=0, y=0):
         """
         Initialize a network node.
 
         Args:
             node_id (str): Unique identifier for this node
             node_type (str): Type of node ('distributor', 'delivery', 'charging')
+            x (float): X coordinate for visualization
+            y (float): Y coordinate for visualization
         """
         self.id = node_id
         self.type = node_type
+        self.x = x
+        self.y = y
 
     def __repr__(self):
         """String representation for debugging"""
@@ -100,13 +104,15 @@ class Graph:
         self.nodes = {}  # {node_id: Node object}
         self.adjacency_list = {}  # {node_id: [(neighbor_id, Edge object), ...]}
 
-    def add_node(self, node_id, node_type):
+    def add_node(self, node_id, node_type, x=0, y=0):
         """
         Add a node to the graph.
 
         Args:
             node_id (str): Unique identifier
             node_type (str): 'distributor', 'delivery', or 'charging'
+            x (float): X coordinate for visualization
+            y (float): Y coordinate for visualization
 
         Returns:
             bool: True if added, False if node already exists
@@ -115,7 +121,7 @@ class Graph:
             print(f"Warning: Node {node_id} already exists")
             return False
 
-        self.nodes[node_id] = Node(node_id, node_type)
+        self.nodes[node_id] = Node(node_id, node_type, x, y)
         self.adjacency_list[node_id] = []  # initialize empty neighbor list
         return True
 
