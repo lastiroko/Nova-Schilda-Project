@@ -224,3 +224,7 @@ Tips:
 - energy/capacity should be positive integers
 - use bidirectional=true for most corridors
 - use restricted=true to test no-fly zones
+
+
+# Professors test data
+drone_testdata_1 and 2 were added from moodle and can be used when visualizing via python visualize.py

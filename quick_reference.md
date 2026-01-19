@@ -225,7 +225,7 @@ def find_bridges(graph):
     time = [0]
     bridges = []
 
-    def dfs(u, parent=None):      # recursive = implicit stack
+    def dfs(u, parent=None):      # recursive = implicit stack (implicit: the call stack the language/runtime maintains for function calls)
         discovery[u] = low[u] = time[0]
         time[0] += 1
 
@@ -248,7 +248,7 @@ def find_bridges(graph):
     return bridges
 ```
 
-### Iterative DFS with Explicit Stack
+### Iterative DFS with Explicit Stack (Explicit stack: a user-managed stack data structure)
 
 ```python
 def dfs_iterative(graph, start_id):
