@@ -10,4 +10,6 @@ venv/
 claude.md
 PROJECT_GAP_ANALYSIS.md
 REVIEW_SUMMARY.md
-.claude
+.claude/
+
+
