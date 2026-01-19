@@ -9,7 +9,6 @@ Algorithm: Edmonds-Karp (Ford-Fulkerson with BFS)
 - Pushes flow through paths until no more paths exist
 
 Time Complexity: O(V * E^2)
-Space Complexity: O(V + E) for residual graph
 """
 
 import sys

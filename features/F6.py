@@ -6,7 +6,6 @@ communication network.
 
 Algorithm: Prim's Algorithm (Minimum Spanning Tree)
 Time Complexity: O(E log V) with Priority Queue
-Space Complexity: O(V + E)
 
 Problem Type: Greedy Algorithm / Minimum Spanning Tree
 """

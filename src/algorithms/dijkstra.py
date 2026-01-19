@@ -9,7 +9,6 @@ Algorithm: Dijkstra's Algorithm
 - Guarantees shortest path for non-negative edge weights
 
 Time Complexity: O((V + E) log V) with priority queue
-Space Complexity: O(V)
 
 Used by: F2 (efficient routes), F5 (charging optimization)
 """

@@ -1021,7 +1021,6 @@ def bfs_reachable(graph, start_id, respect_restrictions=True):
     Find all nodes reachable from start using BFS.
 
     Time Complexity: O(V + E)
-    Space Complexity: O(V)
     """
     if not graph.has_node(start_id):
         return set()
@@ -1215,7 +1214,6 @@ def dijkstra(graph, start_id, target_id, respect_restrictions=True):
     Find minimum-cost path from start to target.
 
     Time Complexity: O((V + E) log V)
-    Space Complexity: O(V)
     """
     if not graph.has_node(start_id) or not graph.has_node(target_id):
         return float('inf'), []
@@ -1375,7 +1373,6 @@ def edmonds_karp(graph, source_id, sink_id):
     Find maximum flow using Edmonds-Karp (Ford-Fulkerson with BFS).
 
     Time Complexity: O(V * E^2)
-    Space Complexity: O(V + E)
     """
     if not graph.has_node(source_id) or not graph.has_node(sink_id):
         return 0
@@ -1528,7 +1525,6 @@ def prim_mst(graph):
     Construct MST using Prim's algorithm.
 
     Time Complexity: O(E log V)
-    Space Complexity: O(V + E)
     """
     if graph.node_count() == 0:
         return {'mst_edges': [], 'total_cost': 0, 'connected': True}
@@ -1676,7 +1672,6 @@ def find_bridges(graph):
     Find all bridges using Tarjan's algorithm.
 
     Time Complexity: O(V + E)
-    Space Complexity: O(V)
     """
     discovery = {}
     low = {}

@@ -7,7 +7,6 @@ Common graph traversal algorithm used across multiple features:
 - F4: Counting connected components
 
 Time Complexity: O(V + E)
-Space Complexity: O(V)
 """
 
 from collections import deque

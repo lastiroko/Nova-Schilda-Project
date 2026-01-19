@@ -6,7 +6,6 @@ from a distribution hub.
 
 Algorithm: Breadth-First Search (BFS)
 Time Complexity: O(V + E)
-Space Complexity: O(V)
 
 Problem Type: Graph Traversal / Connectivity Check
 """

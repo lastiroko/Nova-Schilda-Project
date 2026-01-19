@@ -9,7 +9,6 @@ Algorithm:
 2. BFS for counting connected components.
 
 Time Complexity: O(V + E)
-Space Complexity: O(V)
 
 Problem Type: Graph Theory / Connectivity / Bridge Detection
 """
