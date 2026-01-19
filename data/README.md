@@ -182,18 +182,37 @@ graph = load_network_from_json("../data/medium_network.json")
 
 ## Network Visualization Guide
 
-Node types:
+### Running the Visualizer
 
-- `distributor` - Distribution hub (starting point for deliveries)
-- `delivery` - Delivery destination
-- `charging` - Charging station for drone batteries
+```bash
+python visualize.py
+```
 
-Edge properties:
+This opens an interactive menu to select any JSON file from this directory.
 
-- `energy` - Energy cost to traverse corridor
-- `capacity` - Max simultaneous drones
-- `bidirectional` - Can fly both directions
-- `restricted` - No-fly zone (temporarily blocked)
+### Requirements
+
+```bash
+pip install matplotlib networkx
+```
+
+### Node Types and Colors
+
+| Type | Description | Color |
+|------|-------------|-------|
+| `distributor` | Distribution hub (starting point) | Red |
+| `delivery` | Delivery destination | Teal |
+| `charging` | Charging station for batteries | Yellow |
+| `relay` | Relay station | Light Green |
+
+### Edge Properties
+
+| Property | Description | Visual |
+|----------|-------------|--------|
+| `energy` | Energy cost to traverse corridor | Shown as edge label |
+| `capacity` | Max simultaneous drones | Not displayed |
+| `bidirectional` | Can fly both directions | Arrows show direction |
+| `restricted` | No-fly zone (blocked) | Red colored edge |
 
 ---
 
@@ -226,5 +245,18 @@ Tips:
 - use restricted=true to test no-fly zones
 
 
-# Professors test data
-drone_testdata_1 and 2 were added from moodle and can be used when visualizing via python visualize.py
+---
+
+## Professor's Test Data
+
+The following files were provided by the professor via Moodle for testing:
+
+- `drone_testdata_1.json` - Professor's test network 1
+- `drone_testdata_2.json` - Professor's test network 2
+
+These files can be visualized using:
+```bash
+python visualize.py
+```
+
+Select the file number from the menu to view the network structure.

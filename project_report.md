@@ -36,9 +36,42 @@ This report documents the implementation of the planning tool, including detaile
 ## 2. Project Requirements
 
 ### Basic Functions
-- **B1**: Import and visualize the drone network
+- **B1**: Import and visualize the drone network (Implemented)
 - **B2**: Define no-fly zones
 - **B3**: Extend or modify the drone network
+
+### B1: Network Visualization
+
+The network visualization is implemented using matplotlib and networkx libraries.
+
+**Files:**
+- `src/visualization.py` - Core visualization module
+- `visualize.py` - Interactive visualization runner
+
+**How to Run:**
+```bash
+python visualize.py
+```
+
+**Features:**
+- Interactive file selection from data/ directory
+- Color-coded node types:
+  - Red: Distribution hubs
+  - Teal: Delivery points
+  - Yellow: Charging stations
+  - Light green: Relay stations
+- Edge visualization with energy cost labels
+- Restricted edges (no-fly zones) shown in red
+- Automatic layout using spring algorithm when coordinates not provided
+- Legend for node types
+
+**Dependencies:**
+```bash
+pip install matplotlib networkx
+```
+
+**Implementation:**
+The visualization converts our Graph object to networkx format, then uses matplotlib for rendering. Node positions are taken from x/y coordinates in the JSON file, or computed using spring layout if not specified.
 
 ### Advanced Functions
 - **F1**: Check reachability

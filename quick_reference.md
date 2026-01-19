@@ -7,6 +7,7 @@
 
 ## Table of Contents
 
+0. [Network Visualization](#0-network-visualization)
 1. [Project Algorithm Map](#1-project-algorithm-map)
 2. [Queue (FIFO)](#2-queue-fifo)
 3. [Stack (LIFO)](#3-stack-lifo)
@@ -22,6 +23,40 @@
 13. [Bridge Detection (Tarjan)](#13-bridge-detection-tarjan)
 14. [Greedy Algorithms](#14-greedy-algorithms)
 15. [Complexity Summary Tables](#15-complexity-summary-tables)
+
+---
+
+## 0. Network Visualization
+
+**Run visualization:**
+```bash
+python visualize.py
+```
+
+**Dependencies:**
+```bash
+pip install matplotlib networkx
+```
+
+**Files:**
+- `visualize.py` - Interactive runner (select network files from menu)
+- `src/visualization.py` - Core module (drawing functions)
+
+**Color Scheme:**
+| Node Type | Color |
+|-----------|-------|
+| Distributor (hub) | Red (#FF6B6B) |
+| Delivery | Teal (#4ECDC4) |
+| Charging | Yellow (#FFE66D) |
+| Relay | Light Green (#95E1D3) |
+| Restricted Edge | Red (#FF0000) |
+| Normal Edge | Light Gray (#CCCCCC) |
+
+**How It Works:**
+1. Converts Graph object to networkx DiGraph
+2. Uses node x/y coordinates for positioning (falls back to spring layout)
+3. Draws edges with energy cost labels
+4. Displays legend for node types
 
 ---
 
